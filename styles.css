@@ -1,0 +1,1200 @@
+/* ================================================
+   Skeuomorphic Todo List - Styles
+   Design System: Paper, Cards, and Tactile Feel
+   ================================================ */
+
+/* CSS Custom Properties - Design Tokens */
+:root {
+    /* Color Palette - Warm, Natural Colors */
+    --desk-bg: #8B7355;
+    --desk-dark: #6B5745;
+    --paper-bg: #F5F0E6;
+    --paper-line: #A8C8E8;
+    --paper-dark-line: #8BB8D8;
+    --card-bg: #FFF9F0;
+    --card-hover: #FFF8E6;
+    
+    /* Text Colors */
+    --text-primary: #2C2416;
+    --text-secondary: #6B5D4D;
+    --text-light: #8B7D6B;
+    
+    /* Priority Colors */
+    --priority-high: #E07A5F;
+    --priority-high-bg: #F5D5CC;
+    --priority-medium: #F2CC8F;
+    --priority-medium-bg: #FAEBD3;
+    --priority-low: #81B29A;
+    --priority-low-bg: #D4E8DE;
+    
+    /* Status Colors */
+    --complete-bg: #A8DADC;
+    --complete-text: #2D5A5A;
+    --ink-color: #3D405B;
+    
+    /* Shadow System */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+    --shadow-xl: 0 12px 40px rgba(0, 0, 0, 0.18);
+    
+    /* Shadow with colored tint */
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.1), 
+                   0 1px 2px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.14),
+                    0 3px 6px rgba(0, 0, 0, 0.1);
+    --shadow-drag: 0 16px 48px rgba(0, 0, 0, 0.2),
+                   0 8px 16px rgba(0, 0, 0, 0.15);
+    
+    /* Typography */
+    --font-handwriting: 'Caveat', 'Patrick Hand', cursive;
+    --font-body: 'Lora', 'Merriweather', Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    
+    /* Spacing */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-xxl: 3rem;
+    
+    /* Border Radius */
+    --radius-sm: 2px;
+    --radius-md: 4px;
+    --radius-lg: 8px;
+    
+    /* Animation Timing */
+    --anim-fast: 150ms ease-out;
+    --anim-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    --anim-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    --anim-physics: 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    
+    /* Paper Texture */
+    --grain-opacity: 0.03;
+}
+
+/* ================================================
+   Base Reset & Typography
+   ================================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ================================================
+   Desk Surface Background
+   ================================================ */
+.desk-surface {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--desk-bg) 0%, var(--desk-dark) 100%);
+    padding: var(--space-xl) var(--space-md);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+}
+
+.desk-texture {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* ================================================
+   Notebook Container
+   ================================================ */
+.notebook {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    background: var(--paper-bg);
+    border-radius: var(--radius-md);
+    box-shadow: 
+        var(--shadow-xl),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+    min-height: 80vh;
+    margin-top: var(--space-lg);
+}
+
+/* Spiral Binding Effect */
+.notebook-spiral {
+    position: absolute;
+    left: -20px;
+    top: 0;
+    bottom: 0;
+    width: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: var(--space-md) 0;
+    z-index: 10;
+}
+
+.spiral-ring {
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(135deg, #4A4A4A 0%, #2A2A2A 50%, #4A4A4A 100%);
+    border-radius: 50%;
+    box-shadow: 
+        inset 0 2px 4px rgba(255, 255, 255, 0.2),
+        0 2px 4px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.spiral-ring::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    background: var(--desk-bg);
+    border-radius: 50%;
+}
+
+/* Paper Background Texture */
+.notebook-paper {
+    padding: var(--space-lg) var(--space-lg) var(--space-xl) calc(var(--space-xl) + 20px);
+    background: 
+        repeating-linear-gradient(
+            var(--paper-bg) 0px,
+            var(--paper-bg) 31px,
+            var(--paper-line) 31px,
+            var(--paper-line) 32px
+        ),
+        linear-gradient(
+            to right,
+            transparent calc(60px - 1px),
+            rgba(168, 200, 232, 0.3) calc(60px - 1px),
+            rgba(168, 200, 232, 0.3) 60px,
+            transparent 60px
+        );
+    position: relative;
+    min-height: 80vh;
+}
+
+/* Paper grain texture */
+.notebook-paper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    border-radius: var(--radius-md);
+}
+
+/* ================================================
+   Header Section
+   ================================================ */
+.notebook-header {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+    position: relative;
+}
+
+.notebook-header::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 2px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--text-light),
+        transparent
+    );
+}
+
+.title {
+    font-family: var(--font-handwriting);
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-xs);
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.subtitle {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* ================================================
+   Task Form Container
+   ================================================ */
+.task-form-container {
+    margin-bottom: var(--space-xl);
+}
+
+.add-task-btn {
+    width: 100%;
+    padding: var(--space-md) var(--space-lg);
+    background: var(--card-bg);
+    border: 2px dashed var(--text-light);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    font-family: var(--font-handwriting);
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    transition: all var(--anim-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.add-task-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+    transition: left var(--anim-slow);
+}
+
+.add-task-btn:hover::before {
+    left: 100%;
+}
+
+.add-task-btn:hover {
+    border-color: var(--text-primary);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.add-task-btn:active {
+    transform: translateY(0);
+}
+
+.pencil-icon {
+    font-size: 1.5rem;
+    transition: transform var(--anim-fast);
+}
+
+.add-task-btn:hover .pencil-icon {
+    transform: rotate(-15deg) scale(1.1);
+}
+
+/* Task Form */
+.task-form {
+    display: none;
+    background: var(--card-bg);
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    animation: slideIn var(--anim-normal) ease-out;
+}
+
+.task-form.active {
+    display: block;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.form-row {
+    margin-bottom: var(--space-md);
+}
+
+/* Lined Input Styling */
+.lined-input,
+.lined-textarea,
+.date-input {
+    width: 100%;
+    padding: var(--space-sm) var(--space-md);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--text-primary);
+    transition: border-color var(--anim-fast);
+    outline: none;
+}
+
+.lined-input:focus,
+.lined-textarea:focus {
+    border-bottom-color: var(--paper-line);
+}
+
+.lined-input {
+    background: linear-gradient(
+        to right,
+        transparent 59px,
+        var(--paper-line) 59px,
+        var(--paper-line) 60px,
+        transparent 60px
+    );
+    background-size: 60px 100%;
+    background-repeat: repeat-x;
+    background-position: left bottom;
+}
+
+.lined-input::placeholder,
+.lined-textarea::placeholder {
+    color: var(--text-light);
+    font-style: italic;
+}
+
+.lined-textarea {
+    resize: vertical;
+    min-height: 60px;
+    line-height: 32px;
+    background: repeating-linear-gradient(
+        transparent 0px,
+        transparent 30px,
+        var(--paper-line) 30px,
+        var(--paper-line) 31px
+    );
+}
+
+/* Meta Fields */
+.form-meta {
+    display: flex;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-lg);
+    flex-wrap: wrap;
+}
+
+.meta-group {
+    flex: 1;
+    min-width: 150px;
+}
+
+.meta-group label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-xs);
+    font-family: var(--font-body);
+}
+
+.date-input {
+    background: var(--paper-bg);
+    border: 1px solid var(--paper-line);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.date-input:focus {
+    border-color: var(--ink-color);
+}
+
+/* Priority Selector */
+.priority-selector {
+    display: flex;
+    gap: var(--space-xs);
+}
+
+.priority-selector input[type="radio"] {
+    display: none;
+}
+
+.priority-label {
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all var(--anim-fast);
+    font-family: var(--font-body);
+}
+
+.priority-low {
+    background: var(--priority-low-bg);
+    color: #4A7A5A;
+}
+
+.priority-medium {
+    background: var(--priority-medium-bg);
+    color: #8A7040;
+}
+
+.priority-high {
+    background: var(--priority-high-bg);
+    color: #8A4A3A;
+}
+
+.priority-selector input[type="radio"]:checked + .priority-label {
+    box-shadow: 
+        inset 0 2px 4px rgba(0, 0, 0, 0.1),
+        0 0 0 2px currentColor;
+    transform: translateY(-1px);
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: flex-end;
+}
+
+.submit-btn,
+.cancel-btn {
+    padding: var(--space-sm) var(--space-xl);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all var(--anim-fast);
+}
+
+.submit-btn {
+    background: var(--ink-color);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.submit-btn:hover {
+    background: var(--text-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.cancel-btn {
+    background: transparent;
+    color: var(--text-secondary);
+}
+
+.cancel-btn:hover {
+    color: var(--text-primary);
+    background: rgba(0, 0, 0, 0.05);
+}
+
+/* ================================================
+   Task List & Cards
+   ================================================ */
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.empty-state {
+    text-align: center;
+    padding: var(--space-xxl) var(--space-lg);
+    display: none;
+}
+
+.empty-state.active {
+    display: block;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: var(--space-md);
+    opacity: 0.5;
+}
+
+.empty-text {
+    font-family: var(--font-handwriting);
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-xs);
+}
+
+.empty-hint {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    font-style: italic;
+}
+
+/* Task Card */
+.task-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-card);
+    padding: var(--space-md);
+    position: relative;
+    transition: all var(--anim-physics);
+    cursor: grab;
+    user-select: none;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.task-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='0.02'/%3E%3C/svg%3E");
+    pointer-events: none;
+    border-radius: var(--radius-sm);
+}
+
+.task-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-3px);
+}
+
+.task-card.dragging {
+    opacity: 0.9;
+    box-shadow: var(--shadow-drag);
+    transform: rotate(2deg) scale(1.02);
+    cursor: grabbing;
+}
+
+.task-card.drag-over {
+    border-top: 3px solid var(--ink-color);
+    transform: translateY(-5px);
+}
+
+/* Card Lines Effect */
+.card-lines {
+    position: absolute;
+    top: 45px;
+    left: 80px;
+    right: var(--space-md);
+    bottom: var(--space-md);
+    background:        transparent 0px,
+        transparent 27 repeating-linear-gradient(
+px,
+        rgba(168, 200, 232, 0.4) 27px,
+        rgba(168, 200, 232, 0.4) 28px
+    );
+    pointer-events: none;
+    border-radius: var(--radius-sm);
+}
+
+/* Card Content */
+.card-content {
+    position: relative;
+    z-index: 1;
+}
+
+.card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
+}
+
+.task-title {
+    font-family: var(--font-handwriting);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    flex: 1;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.task-card.completed .task-title {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.task-description {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-left: 36px;
+    margin-bottom: var(--space-sm);
+    line-height: 1.6;
+}
+
+.task-card.completed .task-description {
+    opacity: 0.5;
+}
+
+/* Task Meta */
+.task-meta {
+    margin-left: 36px;
+    display: flex;
+    gap: var(--space-sm);
+    align-items: center;
+}
+
+.due-date {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    font-family: var(--font-body);
+    padding: 2px var(--space-sm);
+    background: rgba(0, 0, 0, 0.03);
+    border-radius: var(--radius-sm);
+}
+
+.due-date.overdue {
+    color: var(--priority-high);
+    background: var(--priority-high-bg);
+}
+
+/* Priority Badge */
+.priority-badge {
+    width: 8px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+}
+
+.priority-badge.priority-high {
+    background: var(--priority-high);
+}
+
+.priority-badge.priority-medium {
+    background: var(--priority-medium);
+}
+
+.priority-badge.priority-low {
+    background: var(--priority-low);
+}
+
+/* ================================================
+   Custom Checkbox - Pencil Style
+   ================================================ */
+.checkbox-wrapper {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.task-checkbox {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 24px;
+    height: 24px;
+    background: white;
+    border: 2px solid var(--ink-color);
+    border-radius: var(--radius-sm);
+    transition: all var(--anim-fast);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.task-checkbox:hover + .checkmark {
+    border-color: var(--text-primary);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.task-checkbox:checked + .checkmark {
+    background: var(--complete-bg);
+    border-color: var(--complete-text);
+}
+
+/* Checkmark stroke animation */
+.checkmark::after {
+    content: '';
+    position: absolute;
+    display: none;
+    left: 6px;
+    top: 2px;
+    width: 8px;
+    height: 14px;
+    border: solid var(--complete-text);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.task-checkbox:checked + .checkmark::after {
+    display: block;
+    animation: checkDraw var(--anim-slow) ease-out;
+}
+
+@keyframes checkDraw {
+    0% {
+        opacity: 0;
+        transform: rotate(45deg) scale(0.5);
+    }
+    50% {
+        opacity: 0.5;
+        transform: rotate(45deg) scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: rotate(45deg) scale(1);
+    }
+}
+
+/* ================================================
+   Card Actions
+   ================================================ */
+.card-actions {
+    position: absolute;
+    top: var(--space-sm);
+    right: var(--space-sm);
+    display: flex;
+    gap: var(--space-xs);
+    opacity: 0;
+    transition: opacity var(--anim-fast);
+}
+
+.task-card:hover .card-actions {
+    opacity: 1;
+}
+
+.edit-btn,
+.delete-btn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: var(--paper-bg);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    transition: all var(--anim-fast);
+    box-shadow: var(--shadow-sm);
+}
+
+.edit-btn:hover,
+.delete-btn:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-md);
+}
+
+.edit-btn:hover {
+    background: var(--paper-line);
+}
+
+.delete-btn:hover {
+    background: var(--priority-high-bg);
+}
+
+/* ================================================
+   Completed Stamp Overlay
+   ================================================ */
+.stamp-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-15deg) scale(0);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 10;
+}
+
+.task-card.completed .stamp-overlay {
+    opacity: 0.7;
+    animation: stampAppear var(--anim-slow) ease-out forwards;
+}
+
+.stamp-text {
+    font-family: var(--font-handwriting);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--complete-text);
+    border: 3px solid var(--complete-text);
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-md);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+@keyframes stampAppear {
+    0% {
+        transform: translate(-50%, -50%) rotate(-15deg) scale(2);
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.9;
+    }
+    70% {
+        transform: translate(-50%, -50%) rotate(-15deg) scale(0.95);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(-15deg) scale(1);
+        opacity: 0.7;
+    }
+}
+
+/* ================================================
+   Crumple Animation
+   ================================================ */
+.task-card.crumpling {
+    animation: crumple var(--anim-physics) ease-in forwards;
+    pointer-events: none;
+}
+
+@keyframes crumple {
+    0% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    20% {
+        transform: scale(0.95) rotate(-2deg);
+    }
+    40% {
+        transform: scale(0.9) rotate(3deg) translateY(5px);
+    }
+    60% {
+        transform: scale(0.85) rotate(-5deg) translateY(10px);
+    }
+    80% {
+        transform: scale(0.8) rotate(8deg) translateY(15px);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(0.1) rotate(0deg) translateY(20px);
+        opacity: 0;
+    }
+}
+
+.crumple-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(139, 115, 85, 0.3) 100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.task-card.crumpling .crumple-effect {
+    animation: crumpleFade var(--anim-physics) ease-out forwards;
+    animation-delay: 200ms;
+}
+
+@keyframes crumpleFade {
+    to {
+        opacity: 1;
+    }
+}
+
+/* ================================================
+   Writing Animation for New Tasks
+   ================================================ */
+@keyframes writeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.task-card.writing {
+    animation: writeIn var(--anim-normal) ease-out;
+}
+
+.task-card.writing .task-title {
+    overflow: hidden;
+    white-space: nowrap;
+    animation: typeText 1s steps(30, end) forwards;
+}
+
+@keyframes typeText {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+/* ================================================
+   Pencil Holder Decoration
+   ================================================ */
+.pencil-holder {
+    position: fixed;
+    bottom: var(--space-xl);
+    right: var(--space-xl);
+    width: 60px;
+    height: 100px;
+    background: linear-gradient(
+        to bottom,
+        #4A4A4A 0%,
+        #3A3A3A 20%,
+        #2A2A2A 100%
+    );
+    border-radius: var(--radius-md);
+    box-shadow: 
+        inset 0 5px 15px rgba(255, 255, 255, 0.1),
+        var(--shadow-lg);
+    display: flex;
+    justify-content: center;
+    padding: var(--space-md);
+}
+
+.pencil {
+    width: 8px;
+    height: 80px;
+    transform: rotate(5deg);
+    transition: transform var(--anim-fast);
+}
+
+.pencil:hover {
+    transform: rotate(0deg) translateY(-5px);
+}
+
+.pencil-body {
+    width: 100%;
+    height: 70%;
+    background: linear-gradient(
+        90deg,
+        #FFB74D 0%,
+        #FFA726 50%,
+        #FFB74D 100%
+    );
+    border-radius: 2px 2px 0 0;
+}
+
+.pencil-tip {
+    width: 100%;
+    height: 15%;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        #8B7355 50%,
+        transparent 100%
+    );
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.pencil-eraser {
+    width: 100%;
+    height: 15%;
+    background: #E07A5F;
+    border-radius: 0 0 2px 2px;
+}
+
+/* ================================================
+   Edit Mode Styles
+   ================================================ */
+.task-card.editing {
+    box-shadow: var(--shadow-lg);
+    transform: scale(1.02);
+}
+
+.edit-form {
+    display: none;
+}
+
+.task-card.editing .card-content {
+    display: none;
+}
+
+.task-card.editing .edit-form {
+    display: block;
+}
+
+.edit-title-input,
+.edit-desc-input,
+.edit-date-input {
+    width: 100%;
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--paper-bg);
+    border: 1px solid var(--paper-line);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    margin-bottom: var(--space-sm);
+}
+
+.edit-title-input:focus,
+.edit-desc-input:focus,
+.edit-date-input:focus {
+    outline: none;
+    border-color: var(--ink-color);
+}
+
+.edit-actions {
+    display: flex;
+    gap: var(--space-sm);
+    justify-content: flex-end;
+}
+
+.save-btn,
+.discard-btn {
+    padding: var(--space-xs) var(--space-md);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all var(--anim-fast);
+}
+
+.save-btn {
+    background: var(--ink-color);
+    color: white;
+}
+
+.discard-btn {
+    background: transparent;
+    color: var(--text-secondary);
+}
+
+.save-btn:hover {
+    background: var(--text-primary);
+}
+
+.discard-btn:hover {
+    color: var(--text-primary);
+}
+
+/* ================================================
+   Responsive Design
+   ================================================ */
+@media (max-width: 768px) {
+    .desk-surface {
+        padding: var(--space-md);
+    }
+    
+    .notebook {
+        margin-top: 0;
+        min-height: auto;
+    }
+    
+    .notebook-spiral {
+        display: none;
+    }
+    
+    .notebook-paper {
+        padding: var(--space-md);
+        padding-left: var(--space-md);
+    }
+    
+    .title {
+        font-size: 2rem;
+    }
+    
+    .task-card {
+        padding: var(--space-sm);
+    }
+    
+    .card-lines {
+        left: 60px;
+    }
+    
+    .task-description {
+        margin-left: 0;
+        margin-top: var(--space-sm);
+    }
+    
+    .task-meta {
+        margin-left: 0;
+    }
+    
+    .card-actions {
+        opacity: 1;
+    }
+    
+    .pencil-holder {
+        display: none;
+    }
+    
+    .stamp-text {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 1.75rem;
+    }
+    
+    .form-meta {
+        flex-direction: column;
+        gap: var(--space-md);
+    }
+    
+    .meta-group {
+        min-width: 100%;
+    }
+    
+    .task-title {
+        font-size: 1.1rem;
+    }
+}
+
+/* ================================================
+   Accessibility
+   ================================================ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.focus-visible:focus {
+    outline: 3px solid var(--ink-color);
+    outline-offset: 2px;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    :root {
+        --paper-line: #000;
+        --text-secondary: #000;
+        --shadow-card: 0 2px 0 #000;
+    }
+    
+    .task-card {
+        border: 2px solid #000;
+    }
+}

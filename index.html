@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>备忘录 - Skeuomorphic Todo List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="desk-surface">
+        <div class="desk-texture"></div>
+        
+        <div class="notebook">
+            <div class="notebook-spiral">
+                <div class="spiral-ring"></div>
+                <div class="spiral-ring"></div>
+                <div class="spiral-ring"></div>
+                <div class="spiral-ring"></div>
+                <div class="spiral-ring"></div>
+                <div class="spiral-ring"></div>
+                <div class="spiral-ring"></div>
+                <div class="spiral-ring"></div>
+                <div class="spiral-ring"></div>
+                <div class="spiral-ring"></div>
+            </div>
+            
+            <div class="notebook-paper">
+                <header class="notebook-header">
+                    <h1 class="title">📝 待办事项</h1>
+                    <p class="subtitle">写下你的想法，让它们有序进行</p>
+                </header>
+                
+                <div class="task-form-container">
+                    <button class="add-task-btn" id="addTaskBtn" aria-label="添加新任务">
+                        <span class="pencil-icon">✏️</span>
+                        <span class="btn-text">添加新任务</span>
+                    </button>
+                    
+                    <form class="task-form" id="taskForm">
+                        <div class="form-row">
+                            <input 
+                                type="text" 
+                                id="taskTitle" 
+                                placeholder="任务标题..." 
+                                required 
+                                autocomplete="off"
+                                class="lined-input"
+                            >
+                        </div>
+                        
+                        <div class="form-row">
+                            <textarea 
+                                id="taskDescription" 
+                                placeholder="添加详细描述..." 
+                                rows="2"
+                                class="lined-textarea"
+                            ></textarea>
+                        </div>
+                        
+                        <div class="form-meta">
+                            <div class="meta-group">
+                                <label for="taskDueDate">截止日期</label>
+                                <input type="date" id="taskDueDate" class="date-input">
+                            </div>
+                            
+                            <div class="meta-group">
+                                <label>优先级</label>
+                                <div class="priority-selector">
+                                    <input type="radio" name="priority" id="priorityLow" value="low">
+                                    <label for="priorityLow" class="priority-label priority-low">低</label>
+                                    
+                                    <input type="radio" name="priority" id="priorityMedium" value="medium" checked>
+                                    <label for="priorityMedium" class="priority-label priority-medium">中</label>
+                                    
+                                    <input type="radio" name="priority" id="priorityHigh" value="high">
+                                    <label for="priorityHigh" class="priority-label priority-high">高</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="submit-btn">
+                                <span class="btn-content">添加到清单</span>
+                            </button>
+                            <button type="button" class="cancel-btn" id="cancelBtn">取消</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="task-list" id="taskList">
+                    <!-- Task cards will be rendered here -->
+                </div>
+                
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">📋</div>
+                    <p class="empty-text">还没有任务</p>
+                    <p class="empty-hint">点击上方按钮添加你的第一个任务</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="pencil-holder">
+            <div class="pencil">
+                <div class="pencil-body"></div>
+                <div class="pencil-tip"></div>
+                <div class="pencil-eraser"></div>
+            </div>
+        </div>
+    </div>
+    
+    <template id="taskCardTemplate">
+        <article class="task-card" draggable="true">
+            <div class="card-lines"></div>
+            <div class="card-content">
+                <div class="card-header">
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" class="task-checkbox">
+                        <span class="checkmark"></span>
+                    </label>
+                    <h3 class="task-title"></h3>
+                    <div class="priority-badge"></div>
+                </div>
+                <p class="task-description"></p>
+                <div class="task-meta">
+                    <span class="due-date"></span>
+                </div>
+            </div>
+            <div class="card-actions">
+                <button class="edit-btn" aria-label="编辑">
+                    <span class="icon">✏️</span>
+                </button>
+                <button class="delete-btn" aria-label="删除">
+                    <span class="icon">🗑️</span>
+                </button>
+            </div>
+            <div class="stamp-overlay">
+                <span class="stamp-text">已完成</span>
+            </div>
+            <div class="crumple-effect"></div>
+        </article>
+    </template>
+    
+    <script src="app.js"></script>
+</body>
+</html>
